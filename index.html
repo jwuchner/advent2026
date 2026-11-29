@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adventskalender – Frage des Tages</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --red: #c8312a; --red-d: #8e1f14; --cream: #fff8ef; --ink: #2a1a16; --muted: #8a7a72; --line: #ecd9cc; --green: #2f7d4f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink);
+         background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97' fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='2'/%3E%3C/svg%3E");
+         min-height: 100vh; padding: max(16px, env(safe-area-inset-top)) 14px 40px; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  .card { background: var(--cream); border-radius: 22px; padding: 26px 22px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .top { display: flex; justify-content: space-between; align-items: center; color: #fff; margin: 4px 4px 14px; font-size: 14px; }
+  .top b { font-size: 16px; letter-spacing: .3px; }
+  .top button { background: none; border: none; color: #ffd9d4; font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+  .hex { width: 92px; height: 106px; margin: -70px auto 10px; display: flex; align-items: center; justify-content: center;
+         background: var(--red); color: #fff; font-size: 40px; font-weight: 800;
+         clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .hexwrap { padding-top: 56px; }
+  .emoji { font-size: 54px; text-align: center; line-height: 1; margin: 6px 0 4px; }
+  h1 { font-size: 23px; line-height: 1.3; text-align: center; margin: 10px 0 18px; }
+  h2 { font-size: 18px; margin: 22px 0 8px; }
+  p { line-height: 1.5; }
+  .muted { color: var(--muted); font-size: 14px; text-align: center; }
+  img.qimg { width: 100%; border-radius: 14px; margin: 0 0 12px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { padding: 15px 16px; border: 2px solid var(--line); border-radius: 14px; background: #fff; font: inherit; font-size: 17px;
+         text-align: left; cursor: pointer; color: var(--ink); }
+  .opt.sel { border-color: var(--red); background: #fde9e6; font-weight: 600; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .scale .opt { text-align: center; padding: 14px 0; font-weight: 700; }
+  textarea, input[type=text] { width: 100%; padding: 14px; border: 2px solid var(--line); border-radius: 14px; font: inherit; font-size: 17px; background: #fff; color: var(--ink); }
+  textarea { min-height: 110px; resize: vertical; }
+  textarea:focus, input:focus { outline: none; border-color: var(--red); }
+  .btn { display: block; width: 100%; margin-top: 18px; padding: 16px; border: none; border-radius: 14px; background: var(--red);
+         color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; text-align: center; text-decoration: none; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn.ghost { background: #fff; color: var(--red); border: 2px solid var(--red); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { padding: 8px 14px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: inherit; cursor: pointer; }
+  .big { font-size: 64px; text-align: center; margin: 4px 0; }
+  .witz { background: #fff; border: 2px dashed var(--red); border-radius: 16px; padding: 18px; font-size: 18px; text-align: center; line-height: 1.45; margin-top: 12px; }
+  .reel { margin-top: 14px; }
+  .reel blockquote { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; }
+  .letter { background: #fff; border-radius: 16px; padding: 20px; font-size: 17px; line-height: 1.55; white-space: pre-line; border: 2px solid var(--red); margin: 12px 0 6px; }
+  .mine { background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--line); margin: 8px 0 0; }
+  .doors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .door { aspect-ratio: 1/1.12; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; text-decoration: none;
+          clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #f0e2d8; color: #b9a89e; }
+  .door.open { background: var(--red); color: #fff; }
+  .door.done { background: var(--green); color: #fff; }
+  .door.big24 { outline: none; font-size: 18px; }
+  .door.big24.open { background: #d9a11a; }
+  .res { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+  .res h3 { margin: 0 0 8px; font-size: 16px; }
+  .bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin: 6px 0; font-size: 15px; }
+  .bar .b { height: 10px; border-radius: 6px; background: var(--red); margin-top: 4px; }
+  .who { color: var(--muted); font-size: 13px; }
+  .ans { margin: 6px 0; font-size: 15px; }
+  .ans b { color: var(--red-d); }
+  .err { color: var(--red-d); text-align: center; }
+  .spin { width: 36px; height: 36px; border: 4px solid var(--line); border-top-color: var(--red); border-radius: 50%; margin: 30px auto; animation: s 0.9s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  footer { text-align: center; color: #ffd9d4; font-size: 12px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>🎄 Adventskalender</b><span id="who"></span></div>
+  <div class="hexwrap"><div class="card" id="app"><div class="spin"></div></div></div>
+  <footer>Frage des Tages · Flachwitz des Tages</footer>
+</div>
+
+<script>
+// ============================================================ EINSTELLUNG
+// Hier die Web-App-URL aus Google Apps Script einfügen (endet auf /exec):
+const API_URL = "https://script.google.com/macros/s/AKfycbyqUuDTweAfANMmgfYfWohrzx2FDsOgCVPlsnldoaXGWfg-meSOlPO3o5LaqvbWH-_Vaw/exec";
+const FINAL_DAY = 24;
+// ============================================================
+
+const app = document.getElementById("app");
+const qs = new URLSearchParams(location.search);
+const dayMatch = location.search.match(/^\?(\d{1,2})\b/) || [null, qs.get("d")];
+const DAY = dayMatch[1] ? Number(dayMatch[1]) : null;
+const TEST = qs.get("test") || "";
+let NAME = load("advent_name");
+
+function load(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+// --- kleine DOM-Helfer (Texte immer via textContent -> sicher) ---
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+function show(...nodes) { app.replaceChildren(...nodes.filter(n => n != null)); window.scrollTo(0, 0); }
+function spinner() { show(el("div", { class: "spin" })); }
+
+// --- API ---
+async function apiGet(params) {
+  const u = new URL(API_URL);
+  Object.entries(params).forEach(([k, v]) => v !== "" && v != null && u.searchParams.set(k, v));
+  const r = await fetch(u.toString());
+  return r.json();
+}
+async function apiPost(body) {
+  const r = await fetch(API_URL, { method: "POST", body: JSON.stringify(body) });  // text/plain -> kein CORS-Preflight
+  return r.json();
+}
+
+// --- Kopfzeile: wer antwortet ---
+function renderWho() {
+  const w = document.getElementById("who");
+  w.replaceChildren();
+  if (NAME) w.append("Hallo " + NAME + " · ", el("button", { text: "Nicht du?", onclick: () => askName(true) }));
+}
+
+// --- Namen abfragen (einmalig pro Handy) ---
+async function askName(change) {
+  let names = [];
+  try { names = (await apiGet({ a: "init" })).names || []; } catch (e) {}
+  const input = el("input", { type: "text", placeholder: "Dein Vorname", maxlength: "40", autocomplete: "given-name" });
+  const go = async (n) => {
+    n = (n || input.value).trim();
+    if (!n) { input.focus(); return; }
+    spinner();
+    const r = await apiPost({ a: "register", n }).catch(() => null);
+    NAME = (r && r.name) || n; save("advent_name", NAME); renderWho(); route();
+  };
+  input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  show(
+    el("div", { class: "hex", text: "?" }),
+    el("h1", { text: change ? "Wer bist du?" : "Hoi! Wer spielt mit?" }),
+    el("p", { class: "muted", text: "Einmal eingeben – dein Handy merkt sich das." }),
+    input,
+    names.length ? el("div", {}, el("p", { class: "muted", text: "…oder antippen:" }),
+      el("div", { class: "chips" }, names.map(n => el("button", { class: "chip", text: n, onclick: () => go(n) })))) : null,
+    el("button", { class: "btn", text: "Los geht's", onclick: () => go() })
+  );
+  if (!names.length) setTimeout(() => input.focus(), 50);
+}
+
+// --- Schummel-Nachricht ---
+function lockedView(d, left) {
+  const when = left <= 1 ? "morgen" : left === 2 ? "übermorgen" : "in " + left + " Tagen";
+  show(
+    el("div", { class: "hex", text: d }),
+    el("div", { class: "big", text: "🙈" }),
+    el("h1", { text: "HA, erwischt!" }),
+    el("p", { class: "muted", text: "Nicht schummeln – Tür " + d + " geht erst " + when + " auf." }),
+    el("a", { class: "btn ghost", href: "?" + (TEST ? "&test=" + encodeURIComponent(TEST) : ""), text: "Zur Übersicht" })
+  );
+}
+
+// --- Flachwitz / Reel ---
+const isInsta = u => /^https:\/\/(www\.)?instagram\.com\//.test(u || "");
+function reelBlock(url) {
+  url = url.split("?")[0];                       // Tracking-Anhänge (?igsh=…, ?dmpr=…) weg
+  const bq = el("blockquote", { class: "instagram-media", "data-instgrm-permalink": url, "data-instgrm-version": "14" },
+    el("a", { href: url, target: "_blank", rel: "noopener", text: "Reel wird geladen …" }));
+  loadInsta();
+  return el("div", {}, el("div", { class: "reel" }, bq),
+    el("a", { class: "btn ghost", href: url, target: "_blank", rel: "noopener", text: "▶ Reel in Instagram öffnen" }));
+}
+function mediaBlock(url) {                       // Instagram-Link -> Reel/Post, sonst Bild
+  if (isInsta(url)) return reelBlock(url);
+  if (/^https:\/\//.test(url || "")) return el("img", { class: "qimg", src: url, alt: "" });
+  return null;
+}
+function jokeBlock(w) {
+  const box = el("div", {});
+  if (!w) return box;
+  box.append(el("h2", { text: "😂 Flachwitz des Tages" }));
+  if (w.text) box.append(el("div", { class: "witz", text: w.text }));
+  const m = mediaBlock(w.reel); if (m) box.append(m);
+  return box;
+}
+function loadInsta() {
+  if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+  if (document.getElementById("igjs")) return;
+  const s = el("script", { id: "igjs", async: true, src: "https://www.instagram.com/embed.js" });
+  s.onload = () => window.instgrm && window.instgrm.Embeds.process();
+  document.body.append(s);
+}
+
+// --- Frage des Tages ---
+async function dayView(d) {
+  spinner();
+  let q;
+  try { q = await apiGet({ a: "day", d, n: NAME, test: TEST }); }
+  catch (e) { return show(el("p", { class: "err", text: "Keine Verbindung. Bitte später nochmal versuchen." })); }
+  if (q.error) return show(el("p", { class: "err", text: q.error }));
+  if (q.locked) return lockedView(d, q.daysLeft);
+  if (q.finale) return finaleView(q);
+
+  const head = [
+    el("div", { class: "hex", text: d }),
+    isInsta(q.bild) ? null
+      : q.bild && /^https:\/\//.test(q.bild) ? el("img", { class: "qimg", src: q.bild, alt: "" })
+      : (q.emoji ? el("div", { class: "emoji", text: q.emoji }) : null),
+    el("h1", { text: q.frage }),
+    isInsta(q.bild) ? el("div", {}, el("p", { class: "muted", text: "Erst das Reel schauen, dann unten antworten:" }), reelBlock(q.bild)) : null,
+  ];
+  if (q.answered != null) {
+    return show(...head, el("p", { class: "muted", text: "Deine Antwort:" }), el("div", { class: "mine", text: q.answered }),
+      jokeBlock(q.witz),
+      el("button", { class: "btn ghost", text: "Antwort ändern", onclick: () => { q.answered = null; renderQuestion(q, head, d); } }),
+      el("a", { class: "btn ghost", href: "?" + (TEST ? "&test=" + encodeURIComponent(TEST) : ""), text: "Zur Übersicht" }));
+  }
+  renderQuestion(q, head, d);
+}
+
+function renderQuestion(q, head, d) {
+  let value = "";
+  const send = el("button", { class: "btn", text: "Antwort abschicken", disabled: true });
+  const setVal = v => { value = String(v); send.disabled = !value.trim(); };
+  let input;
+  const pick = (box) => (btn, v) => { box.querySelectorAll(".opt").forEach(b => b.classList.remove("sel")); btn.classList.add("sel"); setVal(v); };
+  if (q.typ === "auswahl" || q.typ === "wer") {
+    const opts = (q.optionen || []).slice();
+    input = el("div", { class: "opts" });
+    const sel = pick(input);
+    if (!opts.length) input.append(el("p", { class: "muted", text: "Noch keine Mitspieler – trag dich einfach selbst ein." }));
+    opts.forEach(o => { const b = el("button", { class: "opt", text: o }); b.onclick = () => sel(b, o); input.append(b); });
+    if (q.typ === "wer") input.append(el("p", { class: "muted", text: "Zur Auswahl stehen alle, die schon mitspielen." }));
+  } else if (q.typ === "skala") {
+    input = el("div", { class: "scale" });
+    const sel = pick(input);
+    for (let i = 1; i <= 10; i++) { const b = el("button", { class: "opt", text: i }); b.onclick = () => sel(b, i); input.append(b); }
+  } else {
+    input = el("textarea", { placeholder: "Deine Antwort …", maxlength: "1000" });
+    input.addEventListener("input", () => setVal(input.value));
+  }
+  send.onclick = async () => {
+    send.disabled = true; send.textContent = "Wird gesendet …";
+    let r;
+    try { r = await apiPost({ a: "answer", d, n: NAME, v: value, test: TEST }); } catch (e) { r = { error: "Keine Verbindung." }; }
+    if (r.locked) return lockedView(d, r.daysLeft);
+    if (r.error) { send.disabled = false; send.textContent = "Antwort abschicken"; alertBox(r.error); return; }
+    show(el("div", { class: "hex", text: d }), el("div", { class: "big", text: "🎉" }), el("h1", { text: "Danke, " + NAME + "!" }),
+      el("p", { class: "muted", text: "Die Antworten der anderen siehst du am 24. Dezember." }),
+      jokeBlock(r.witz),
+      el("a", { class: "btn ghost", href: "?" + (TEST ? "&test=" + encodeURIComponent(TEST) : ""), text: "Zur Übersicht" }));
+  };
+  show(...head, input, send);
+}
+function alertBox(msg) { app.append(el("p", { class: "err", text: msg })); }
+
+// --- Finale am 24. ---
+function finaleView(f) {
+  const nodes = [el("div", { class: "hex", text: "24" }), el("div", { class: "emoji", text: f.emoji || "🎄" }), el("h1", { text: f.titel })];
+  const m = mediaBlock(f.reel); if (m) nodes.push(m);
+  if (f.text) nodes.push(el("div", { class: "letter", text: f.text }));
+  nodes.push(el("h2", { text: "📊 Das habt ihr geantwortet" }));
+  (f.results || []).forEach(r => {
+    const box = el("div", { class: "res" }, el("h3", { text: r.tag + ". " + (r.emoji ? r.emoji + " " : "") + r.frage }));
+    const rows = r.antworten || [];
+    if (!rows.length) box.append(el("p", { class: "who", text: "Keine Antworten." }));
+    else if (r.zaehlung) {
+      const max = Math.max(...Object.values(r.zaehlung));
+      Object.entries(r.zaehlung).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+        const who = rows.filter(x => x.antwort === k).map(x => x.name).join(", ");
+        box.append(el("div", { class: "bar" },
+          el("div", {}, el("div", { text: k }), el("div", { class: "b", style: "width:" + Math.round(v / max * 100) + "%" }), el("div", { class: "who", text: who })),
+          el("b", { text: v + "×" })));
+      });
+    } else {
+      if (r.schnitt != null) box.append(el("p", { text: "Durchschnitt: " + r.schnitt + " / 10" }));
+      rows.forEach(x => box.append(el("div", { class: "ans" }, el("b", { text: x.name + ": " }), x.antwort)));
+    }
+    nodes.push(box);
+  });
+  show(...nodes);
+}
+
+// --- Übersicht (ohne Tag im Link) ---
+async function overview() {
+  spinner();
+  let info = { openDay: 0, answered: [] };
+  try { info = await apiGet({ a: "init", n: NAME }); } catch (e) {}
+  const open = TEST ? 24 : info.openDay, done = new Set(info.answered || []);
+  const grid = el("div", { class: "doors" });
+  for (let d = 1; d <= FINAL_DAY; d++) {
+    const cls = "door" + (d <= open ? (done.has(d) ? " done" : " open") : "") + (d === 24 ? " big24" : "");
+    grid.append(el("a", { class: cls, href: "?" + d + (TEST ? "&test=" + encodeURIComponent(TEST) : ""), text: d }));
+  }
+  show(el("div", { class: "hex", text: "🎄" }), el("h1", { text: "Dein Adventskalender" }),
+    el("p", { class: "muted", text: open ? "Rot = offen, Grün = schon beantwortet. Scanne den QR-Code der heutigen Karte oder tippe auf eine Tür." : "Am 1. Dezember geht's los!" }),
+    grid);
+}
+
+function route() {
+  renderWho();
+  if (API_URL.startsWith("HIER_")) return show(el("p", { class: "err", text: "Einrichtung fehlt: API_URL in index.html eintragen." }));
+  if (!NAME) return askName(false);
+  if (DAY) return dayView(DAY);
+  return overview();
+}
+route();
+</script>
+</body>
+</html>
