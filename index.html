@@ -47,6 +47,10 @@
   .reel { margin-top: 14px; }
   .reel blockquote { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; }
   .letter { background: #fff; border-radius: 16px; padding: 20px; font-size: 17px; line-height: 1.55; white-space: pre-line; border: 2px solid var(--red); margin: 12px 0 6px; }
+  .intro ul { list-style: none; padding: 0; margin: 0 0 18px; }
+  .intro li { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 12px; line-height: 1.45; font-size: 16px; }
+  .intro .ie { font-size: 22px; line-height: 1.2; }
+  .intro h1 { margin-top: 0; }
   .mine { background: #fff; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--line); margin: 8px 0 0; }
   .doors { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
   .door { aspect-ratio: 1/1.12; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; text-decoration: none;
@@ -140,8 +144,9 @@ async function askName(change) {
   };
   input.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
   show(
-    el("div", { class: "hex", text: "?" }),
-    el("h1", { text: change ? "Wer bist du?" : "Hoi! Wer spielt mit?" }),
+    el("div", { class: "hex", text: change ? "?" : "🎄" }),
+    change ? null : introBlock(),
+    el("h1", { text: change ? "Wer bist du?" : "Wie heisst du?" }),
     el("p", { class: "muted", text: "Einmal eingeben – dein Handy merkt sich das." }),
     input,
     names.length ? el("div", {}, el("p", { class: "muted", text: "…oder antippen:" }),
@@ -149,6 +154,23 @@ async function askName(change) {
     el("button", { class: "btn", text: "Los geht's", onclick: () => go() })
   );
   if (!names.length) setTimeout(() => input.focus(), 50);
+}
+
+// --- Willkommen / So funktioniert's ---
+function introBlock() {
+  const li = (e, t) => el("li", {}, el("span", { class: "ie", text: e }), el("span", { text: t }));
+  return el("div", { class: "intro" },
+    el("h1", { text: "Willkommen beim Waben-Adventskalender!" }),
+    el("ul", {},
+      li("🐝", "Jeden Tag geht eine Wabe auf: Karte von hinten rausdrücken, umdrehen, wieder reinstecken – und den QR-Code scannen."),
+      li("❓", "Dich erwartet die Frage des Tages. Antworte ehrlich – bis Weihnachten sieht niemand, was du gewählt hast."),
+      li("😂", "Als Belohnung gibt's den Flachwitz des Tages. Du wurdest gewarnt."),
+      li("🎁", "Und am 24. wartet dann die grosse Auflösung + eine kleine Überraschung."),
+      li("🙈", "PS: Die Sabine machen bringt nichts. Vorausscannen geht nicht!!")));
+}
+function introView() {
+  show(el("div", { class: "hex", text: "🎄" }), introBlock(),
+    el("a", { class: "btn", href: "?" + (TEST ? "&test=" + encodeURIComponent(TEST) : ""), text: "Zur Übersicht" }));
 }
 
 // --- Schummel-Nachricht ---
@@ -297,7 +319,8 @@ async function overview() {
   }
   show(el("div", { class: "hex", text: "🎄" }), el("h1", { text: "Dein Adventskalender" }),
     el("p", { class: "muted", text: open ? "Rot = offen, Grün = schon beantwortet. Scanne den QR-Code der heutigen Karte oder tippe auf eine Tür." : "Am 1. Dezember geht's los!" }),
-    grid);
+    grid,
+    el("button", { class: "btn ghost", text: "ℹ️ So funktioniert's", onclick: introView }));
 }
 
 function route() {
