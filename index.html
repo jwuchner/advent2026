@@ -284,6 +284,13 @@ function finaleView(f) {
   const nodes = [el("div", { class: "hex", text: "24" }), el("div", { class: "emoji", text: f.emoji || "🎄" }), el("h1", { text: f.titel })];
   const m = mediaBlock(f.reel); if (m) nodes.push(m);
   if (f.text) nodes.push(el("div", { class: "letter", text: f.text }));
+  if (f.schummler && f.schummler.length) {
+    const box = el("div", { class: "res" }, el("h2", { text: "🙈 Schummel-Hall-of-Fame" }),
+      el("p", { class: "who", text: "Wer hat versucht, Türen zu früh zu öffnen?" }));
+    f.schummler.forEach((x, i) => box.append(el("div", { class: "ans" },
+      el("b", { text: (i === 0 ? "🏆 " : "") + x.name + ": " }), x.versuche + (x.versuche === 1 ? " Versuch" : " Versuche"))));
+    nodes.push(box);
+  }
   nodes.push(el("h2", { text: "📊 Das habt ihr geantwortet" }));
   (f.results || []).forEach(r => {
     const box = el("div", { class: "res" }, el("h3", { text: r.tag + ". " + (r.emoji ? r.emoji + " " : "") + r.frage }));
